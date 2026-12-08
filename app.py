@@ -33,7 +33,7 @@ def build():
             with gr.Row(equal_height=True):
                 with gr.Column():
                     aud_in = gr.Audio(type="filepath", label="Upload a bird sound")
-                    headers=["Bird group", "Image model", "Audio model", "Combined"],aud_btn = gr.Button("Identify", variant="primary")
+                    aud_btn = gr.Button("Identify", variant="primary")
                 with gr.Column():
                     aud_out = gr.Label(num_top_classes=5, label="Predicted species")
                     aud_log = gr.Textbox(label="Detections over time", lines=6)
@@ -46,7 +46,8 @@ def build():
                     cv_btn = gr.Button("Identify", variant="primary")
                 with gr.Column():
                     cv_table = gr.Dataframe(
-                                            label="Results", interactive=False)
+                        headers=["Bird group", "Image model", "Audio model", "Combined"],
+                        label="Results", interactive=False)
                     cv_verdict = gr.Textbox(label="Verdict")
             cv_btn.click(predict_combined, cv_in, [cv_table, cv_verdict])
     return demo
